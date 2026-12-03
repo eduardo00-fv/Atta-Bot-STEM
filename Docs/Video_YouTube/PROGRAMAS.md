@@ -155,100 +155,72 @@ Paso a paso (para teclearlo en la app):
 35. `CIFIN` → Ciclo cerrado
 36. `HEFIN` → Lápiz desactivado (sube)
 
-## Atta 3 · Triángulo de Sierpinski (orden 3, lado 64 cm)
+## Atta 3 · Curva de Hilbert cerrada (Moore, orden 3, 56 cm)
 
-86 bloques · 430 caracteres
+58 bloques · 290 caracteres
 
 ```
-ATINIHEINICI003AV008GI120AV008GI120AV008GI120AV016GI120AV008GI120AV008GI120AV008GI120AV016GI120AV008GI120AV008GI120AV008GI120AV016GI120AV032GI120AV008GI120AV008GI120AV008GI120AV016GI120AV008GI120AV008GI120AV008GI120AV016GI120AV008GI120AV008GI120AV008GI120AV016GI120AV032GI120AV008GI120AV008GI120AV008GI120AV016GI120AV008GI120AV008GI120AV008GI120AV016GI120AV008GI120AV008GI120AV008GI120AV016GI120AV032GI120AV064GI120CIFINHEFINATFIN
+ATINIHEINICI002AV008GD090AV008GD090AV008GI090AV016GI090AV008GI090AV008GD090AV008GD090AV008GI090AV008GI090AV016GI090AV008GD090AV008GD090AV024GD090AV008GD090AV008GI090AV016GI090AV008GI090AV008GD090AV008GD090AV008GI090AV008GI090AV016GI090AV008GD090AV008GD090AV008GI090AV008GI090CIFINHEFINATFIN
 ```
 
 Paso a paso (para teclearlo en la app):
 
 1. `HEINI` → Lápiz activado (baja)
-2. `CI003` → Ciclo abierto · 3 veces
+2. `CI002` → Ciclo abierto · 2 veces
 3. `AV008` → Avanzar 8 cm
-4. `GI120` → Girar a la izquierda 120°
+4. `GD090` → Girar a la derecha 90°
 5. `AV008` → Avanzar 8 cm
-6. `GI120` → Girar a la izquierda 120°
+6. `GD090` → Girar a la derecha 90°
 7. `AV008` → Avanzar 8 cm
-8. `GI120` → Girar a la izquierda 120°
+8. `GI090` → Girar a la izquierda 90°
 9. `AV016` → Avanzar 16 cm
-10. `GI120` → Girar a la izquierda 120°
+10. `GI090` → Girar a la izquierda 90°
 11. `AV008` → Avanzar 8 cm
-12. `GI120` → Girar a la izquierda 120°
+12. `GI090` → Girar a la izquierda 90°
 13. `AV008` → Avanzar 8 cm
-14. `GI120` → Girar a la izquierda 120°
+14. `GD090` → Girar a la derecha 90°
 15. `AV008` → Avanzar 8 cm
-16. `GI120` → Girar a la izquierda 120°
-17. `AV016` → Avanzar 16 cm
-18. `GI120` → Girar a la izquierda 120°
+16. `GD090` → Girar a la derecha 90°
+17. `AV008` → Avanzar 8 cm
+18. `GI090` → Girar a la izquierda 90°
 19. `AV008` → Avanzar 8 cm
-20. `GI120` → Girar a la izquierda 120°
-21. `AV008` → Avanzar 8 cm
-22. `GI120` → Girar a la izquierda 120°
+20. `GI090` → Girar a la izquierda 90°
+21. `AV016` → Avanzar 16 cm
+22. `GI090` → Girar a la izquierda 90°
 23. `AV008` → Avanzar 8 cm
-24. `GI120` → Girar a la izquierda 120°
-25. `AV016` → Avanzar 16 cm
-26. `GI120` → Girar a la izquierda 120°
-27. `AV032` → Avanzar 32 cm
-28. `GI120` → Girar a la izquierda 120°
+24. `GD090` → Girar a la derecha 90°
+25. `AV008` → Avanzar 8 cm
+26. `GD090` → Girar a la derecha 90°
+27. `AV024` → Avanzar 24 cm
+28. `GD090` → Girar a la derecha 90°
 29. `AV008` → Avanzar 8 cm
-30. `GI120` → Girar a la izquierda 120°
+30. `GD090` → Girar a la derecha 90°
 31. `AV008` → Avanzar 8 cm
-32. `GI120` → Girar a la izquierda 120°
-33. `AV008` → Avanzar 8 cm
-34. `GI120` → Girar a la izquierda 120°
-35. `AV016` → Avanzar 16 cm
-36. `GI120` → Girar a la izquierda 120°
+32. `GI090` → Girar a la izquierda 90°
+33. `AV016` → Avanzar 16 cm
+34. `GI090` → Girar a la izquierda 90°
+35. `AV008` → Avanzar 8 cm
+36. `GI090` → Girar a la izquierda 90°
 37. `AV008` → Avanzar 8 cm
-38. `GI120` → Girar a la izquierda 120°
+38. `GD090` → Girar a la derecha 90°
 39. `AV008` → Avanzar 8 cm
-40. `GI120` → Girar a la izquierda 120°
+40. `GD090` → Girar a la derecha 90°
 41. `AV008` → Avanzar 8 cm
-42. `GI120` → Girar a la izquierda 120°
-43. `AV016` → Avanzar 16 cm
-44. `GI120` → Girar a la izquierda 120°
-45. `AV008` → Avanzar 8 cm
-46. `GI120` → Girar a la izquierda 120°
+42. `GI090` → Girar a la izquierda 90°
+43. `AV008` → Avanzar 8 cm
+44. `GI090` → Girar a la izquierda 90°
+45. `AV016` → Avanzar 16 cm
+46. `GI090` → Girar a la izquierda 90°
 47. `AV008` → Avanzar 8 cm
-48. `GI120` → Girar a la izquierda 120°
+48. `GD090` → Girar a la derecha 90°
 49. `AV008` → Avanzar 8 cm
-50. `GI120` → Girar a la izquierda 120°
-51. `AV016` → Avanzar 16 cm
-52. `GI120` → Girar a la izquierda 120°
-53. `AV032` → Avanzar 32 cm
-54. `GI120` → Girar a la izquierda 120°
-55. `AV008` → Avanzar 8 cm
-56. `GI120` → Girar a la izquierda 120°
-57. `AV008` → Avanzar 8 cm
-58. `GI120` → Girar a la izquierda 120°
-59. `AV008` → Avanzar 8 cm
-60. `GI120` → Girar a la izquierda 120°
-61. `AV016` → Avanzar 16 cm
-62. `GI120` → Girar a la izquierda 120°
-63. `AV008` → Avanzar 8 cm
-64. `GI120` → Girar a la izquierda 120°
-65. `AV008` → Avanzar 8 cm
-66. `GI120` → Girar a la izquierda 120°
-67. `AV008` → Avanzar 8 cm
-68. `GI120` → Girar a la izquierda 120°
-69. `AV016` → Avanzar 16 cm
-70. `GI120` → Girar a la izquierda 120°
-71. `AV008` → Avanzar 8 cm
-72. `GI120` → Girar a la izquierda 120°
-73. `AV008` → Avanzar 8 cm
-74. `GI120` → Girar a la izquierda 120°
-75. `AV008` → Avanzar 8 cm
-76. `GI120` → Girar a la izquierda 120°
-77. `AV016` → Avanzar 16 cm
-78. `GI120` → Girar a la izquierda 120°
-79. `AV032` → Avanzar 32 cm
-80. `GI120` → Girar a la izquierda 120°
-81. `AV064` → Avanzar 64 cm
-82. `GI120` → Girar a la izquierda 120°
-83. `CIFIN` → Ciclo cerrado
-84. `HEFIN` → Lápiz desactivado (sube)
+50. `GD090` → Girar a la derecha 90°
+51. `AV008` → Avanzar 8 cm
+52. `GI090` → Girar a la izquierda 90°
+53. `AV008` → Avanzar 8 cm
+54. `GI090` → Girar a la izquierda 90°
+55. `CIFIN` → Ciclo cerrado
+56. `HEFIN` → Lápiz desactivado (sube)
 
 ## Atta 4 · Árbol fractal binario (profundidad 4, tronco 25 cm)
 

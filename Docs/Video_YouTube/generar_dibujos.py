@@ -4,7 +4,7 @@
 Cuatro programas en el formato que envía la app (bloques de 5 caracteres):
   1. "ATTABOTS" en letras de bloque (se divide en programas si no cabe)
   2. Copo de nieve de Koch (nivel 2)
-  3. Triángulo de Sierpinski (orden 3)
+  3. Curva de Hilbert cerrada / Moore (orden 3)  [antes: Sierpinski, poco preciso]
   4. Árbol fractal binario (profundidad 4)
 
 Límites del firmware (Robot/CodigoESP32/CodigoESP32.ino, upstream):
@@ -246,6 +246,29 @@ def sierpinski(orden, lado):
     return ["HEINI", cmd("CI", 3)] + cuerpo + ["CIFIN", "HEFIN"]
 
 
+# ---------------------------------------------------------------- 3b. Moore (Hilbert cerrada)
+def moore(orden, seg):
+    """Curva de Moore: la versión cerrada de la curva de Hilbert.
+
+    L-system: L -> -RF+LFL+FR-, R -> +LF-RFR-FL+, axioma LFL+F+LFL+F.
+    Solo usa giros de 90°. Como el axioma es dos veces "LFL+F+", la mitad se
+    repite con un ciclo CI002 y el programa cabe en un solo envío.
+    """
+    reglas = {"L": "-RF+LFL+FR-", "R": "+LF-RFR-FL+"}
+    s = "LFL+F+"
+    for _ in range(orden - 1):
+        s = "".join(reglas.get(ch, ch) for ch in s)
+    r = []
+    for ch in s:
+        if ch == "F":
+            r.append(cmd("AV", seg))
+        elif ch == "+":
+            r.append(cmd("GI", 90))
+        elif ch == "-":
+            r.append(cmd("GD", 90))
+    return ["HEINI", cmd("CI", 2)] + optimizar(r) + ["CIFIN", "HEFIN"]
+
+
 # ---------------------------------------------------------------- 4. Árbol
 def arbol(profundidad, tronco, angulo=25, razon=0.7):
     def rama(largo, n):
@@ -308,8 +331,8 @@ def main():
                           f"Atta 1 · ATTABOTS{sufijo}", p))
     programas += [
         ("2_koch", "Atta 2 · Copo de nieve de Koch (nivel 2, lado 54 cm)", koch(2, 54)),
-        ("3_sierpinski", "Atta 3 · Triángulo de Sierpinski (orden 3, lado 64 cm)",
-         sierpinski(3, 64)),
+        ("3_hilbert", "Atta 3 · Curva de Hilbert cerrada (Moore, orden 3, 56 cm)",
+         moore(3, 8)),
         ("4_arbol", "Atta 4 · Árbol fractal binario (profundidad 4, tronco 25 cm)", arbol(4, 25)),
     ]
 
