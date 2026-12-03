@@ -224,10 +224,10 @@ Paso a paso (para teclearlo en la app):
 
 ## Atta 4 · Árbol fractal binario (profundidad 4, tronco 25 cm)
 
-56 bloques · 280 caracteres
+70 bloques · 350 caracteres
 
 ```
-ATINIGI090HEINIAV025GI025AV018GI025AV013GI025AV009RE009GD050AV009RE009GI025RE013GD050AV013GI025AV009RE009GD050AV009RE009GI025RE013GI025RE018GD050AV018GI025AV013GI025AV009RE009GD050AV009RE009GI025RE013GD050AV013GI025AV009RE009GD050AV009RE009GI025RE013GI025RE018GI025RE025HEFINATFIN
+ATINIGI090HEINIAV025GI025AV018GI025AV013GI025AV009HEFINRE009GD050HEINIAV009HEFINRE009GI025RE013GD050HEINIAV013GI025AV009HEFINRE009GD050HEINIAV009HEFINRE009GI025RE013GI025RE018GD050HEINIAV018GI025AV013GI025AV009HEFINRE009GD050HEINIAV009HEFINRE009GI025RE013GD050HEINIAV013GI025AV009HEFINRE009GD050HEINIAV009HEFINRE009GI025RE013GI025RE018GI025RE025ATFIN
 ```
 
 Paso a paso (para teclearlo en la app):
@@ -241,48 +241,62 @@ Paso a paso (para teclearlo en la app):
 7. `AV013` → Avanzar 13 cm
 8. `GI025` → Girar a la izquierda 25°
 9. `AV009` → Avanzar 9 cm
-10. `RE009` → Retroceder 9 cm
-11. `GD050` → Girar a la derecha 50°
-12. `AV009` → Avanzar 9 cm
-13. `RE009` → Retroceder 9 cm
-14. `GI025` → Girar a la izquierda 25°
-15. `RE013` → Retroceder 13 cm
-16. `GD050` → Girar a la derecha 50°
-17. `AV013` → Avanzar 13 cm
-18. `GI025` → Girar a la izquierda 25°
-19. `AV009` → Avanzar 9 cm
-20. `RE009` → Retroceder 9 cm
-21. `GD050` → Girar a la derecha 50°
-22. `AV009` → Avanzar 9 cm
-23. `RE009` → Retroceder 9 cm
-24. `GI025` → Girar a la izquierda 25°
-25. `RE013` → Retroceder 13 cm
-26. `GI025` → Girar a la izquierda 25°
-27. `RE018` → Retroceder 18 cm
-28. `GD050` → Girar a la derecha 50°
-29. `AV018` → Avanzar 18 cm
-30. `GI025` → Girar a la izquierda 25°
-31. `AV013` → Avanzar 13 cm
-32. `GI025` → Girar a la izquierda 25°
-33. `AV009` → Avanzar 9 cm
-34. `RE009` → Retroceder 9 cm
+10. `HEFIN` → Lápiz desactivado (sube)
+11. `RE009` → Retroceder 9 cm
+12. `GD050` → Girar a la derecha 50°
+13. `HEINI` → Lápiz activado (baja)
+14. `AV009` → Avanzar 9 cm
+15. `HEFIN` → Lápiz desactivado (sube)
+16. `RE009` → Retroceder 9 cm
+17. `GI025` → Girar a la izquierda 25°
+18. `RE013` → Retroceder 13 cm
+19. `GD050` → Girar a la derecha 50°
+20. `HEINI` → Lápiz activado (baja)
+21. `AV013` → Avanzar 13 cm
+22. `GI025` → Girar a la izquierda 25°
+23. `AV009` → Avanzar 9 cm
+24. `HEFIN` → Lápiz desactivado (sube)
+25. `RE009` → Retroceder 9 cm
+26. `GD050` → Girar a la derecha 50°
+27. `HEINI` → Lápiz activado (baja)
+28. `AV009` → Avanzar 9 cm
+29. `HEFIN` → Lápiz desactivado (sube)
+30. `RE009` → Retroceder 9 cm
+31. `GI025` → Girar a la izquierda 25°
+32. `RE013` → Retroceder 13 cm
+33. `GI025` → Girar a la izquierda 25°
+34. `RE018` → Retroceder 18 cm
 35. `GD050` → Girar a la derecha 50°
-36. `AV009` → Avanzar 9 cm
-37. `RE009` → Retroceder 9 cm
+36. `HEINI` → Lápiz activado (baja)
+37. `AV018` → Avanzar 18 cm
 38. `GI025` → Girar a la izquierda 25°
-39. `RE013` → Retroceder 13 cm
-40. `GD050` → Girar a la derecha 50°
-41. `AV013` → Avanzar 13 cm
-42. `GI025` → Girar a la izquierda 25°
-43. `AV009` → Avanzar 9 cm
-44. `RE009` → Retroceder 9 cm
-45. `GD050` → Girar a la derecha 50°
+39. `AV013` → Avanzar 13 cm
+40. `GI025` → Girar a la izquierda 25°
+41. `AV009` → Avanzar 9 cm
+42. `HEFIN` → Lápiz desactivado (sube)
+43. `RE009` → Retroceder 9 cm
+44. `GD050` → Girar a la derecha 50°
+45. `HEINI` → Lápiz activado (baja)
 46. `AV009` → Avanzar 9 cm
-47. `RE009` → Retroceder 9 cm
-48. `GI025` → Girar a la izquierda 25°
-49. `RE013` → Retroceder 13 cm
-50. `GI025` → Girar a la izquierda 25°
-51. `RE018` → Retroceder 18 cm
-52. `GI025` → Girar a la izquierda 25°
-53. `RE025` → Retroceder 25 cm
-54. `HEFIN` → Lápiz desactivado (sube)
+47. `HEFIN` → Lápiz desactivado (sube)
+48. `RE009` → Retroceder 9 cm
+49. `GI025` → Girar a la izquierda 25°
+50. `RE013` → Retroceder 13 cm
+51. `GD050` → Girar a la derecha 50°
+52. `HEINI` → Lápiz activado (baja)
+53. `AV013` → Avanzar 13 cm
+54. `GI025` → Girar a la izquierda 25°
+55. `AV009` → Avanzar 9 cm
+56. `HEFIN` → Lápiz desactivado (sube)
+57. `RE009` → Retroceder 9 cm
+58. `GD050` → Girar a la derecha 50°
+59. `HEINI` → Lápiz activado (baja)
+60. `AV009` → Avanzar 9 cm
+61. `HEFIN` → Lápiz desactivado (sube)
+62. `RE009` → Retroceder 9 cm
+63. `GI025` → Girar a la izquierda 25°
+64. `RE013` → Retroceder 13 cm
+65. `GI025` → Girar a la izquierda 25°
+66. `RE018` → Retroceder 18 cm
+67. `GI025` → Girar a la izquierda 25°
+68. `RE025` → Retroceder 25 cm

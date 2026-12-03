@@ -271,18 +271,27 @@ def moore(orden, seg):
 
 # ---------------------------------------------------------------- 4. Árbol
 def arbol(profundidad, tronco, angulo=25, razon=0.7):
+    """Árbol binario. Dibuja solo al avanzar: al devolverse por la rama sube el lápiz."""
     def rama(largo, n):
-        r = [cmd("AV", largo)]
+        r = ["HEINI", cmd("AV", largo)]
         if n > 1:
             hijo = round(largo * razon)
             r += [cmd("GI", angulo)] + rama(hijo, n - 1)
             r += [cmd("GD", 2 * angulo)] + rama(hijo, n - 1)
             r += [cmd("GI", angulo)]
-        r.append(cmd("RE", largo))
+        r += ["HEFIN", cmd("RE", largo)]
         return r
 
+    # quitar HEINI/HEFIN repetidos: el lápiz solo cambia cuando hace falta
+    limpio, abajo = [], False
+    for c in optimizar(rama(tronco, profundidad)):
+        if c in ("HEINI", "HEFIN"):
+            if (c == "HEINI") == abajo:
+                continue
+            abajo = c == "HEINI"
+        limpio.append(c)
     # el árbol crece hacia arriba: primero se gira 90° a la izquierda
-    return [cmd("GI", 90), "HEINI"] + optimizar(rama(tronco, profundidad)) + ["HEFIN"]
+    return [cmd("GI", 90)] + limpio
 
 
 # ---------------------------------------------------------------- salida
