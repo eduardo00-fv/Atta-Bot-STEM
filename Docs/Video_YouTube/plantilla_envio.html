@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Enviar dibujos a los Attas</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root { --verde: #1a5c2e; --gris: #666; }
+  body { font-family: system-ui, sans-serif; margin: 0; padding: 16px 24px; background: #f4f6f4; color: #222; }
+  h1 { margin: 0 0 4px; color: var(--verde); }
+  p.ayuda { margin: 4px 0 16px; color: var(--gris); max-width: 900px; }
+  .barra { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
+  .tarjetas { display: grid; grid-template-columns: repeat(auto-fill, minmax(380px, 1fr)); gap: 16px; }
+  .tarjeta { background: white; border-radius: 10px; padding: 14px; box-shadow: 0 1px 3px #0002; display: flex; flex-direction: column; gap: 8px; }
+  .tarjeta h2 { font-size: 17px; margin: 0; }
+  .dibujo svg { width: 100%; height: 220px; }
+  .acciones { display: flex; gap: 6px; flex-wrap: wrap; }
+  button { font: inherit; padding: 8px 14px; border-radius: 6px; border: 1px solid var(--verde); background: white; color: var(--verde); cursor: pointer; }
+  button.primario { background: var(--verde); color: white; }
+  button.parar { border-color: #b22; color: #b22; }
+  button:disabled { opacity: .4; cursor: default; }
+  .estado { font-size: 14px; color: var(--gris); min-height: 1.2em; }
+  .estado.ok { color: var(--verde); } .estado.error { color: #b22; }
+  details { font-size: 13px; } code, textarea { font-family: ui-monospace, monospace; font-size: 12px; word-break: break-all; }
+  textarea { width: 100%; box-sizing: border-box; min-height: 90px; }
+  #sinbt { display: none; background: #fee; border: 1px solid #b22; padding: 10px; border-radius: 6px; margin-bottom: 12px; }
+</style>
+</head>
+<body>
+<h1>Enviar dibujos a los Attas</h1>
+<p class="ayuda">Abre esta página en <b>Chrome o Edge</b> (en Windows con Bluetooth encendido). En cada tarjeta:
+<b>Conectar</b> → elige el Atta de la lista → coloca el robot en el punto rojo, mirando hacia la derecha del dibujo,
+con el lápiz puesto → <b>Enviar</b>. Para la toma final, conecta los cuatro y usa <b>Enviar a todos</b>.</p>
+<div id="sinbt">Este navegador no tiene Web Bluetooth. Usa Chrome o Edge en la computadora (no Firefox).</div>
+<div class="barra">
+  <button class="primario" id="todos">▶ Enviar a todos los conectados</button>
+  <button class="parar" id="parartodos">■ Parar todos</button>
+</div>
+<div class="tarjetas" id="tarjetas"></div>
+
+<script>
+const PROGRAMAS = /*PROGRAMAS*/[];
+const SERVICIO = "4fafc201-1fb5-459e-8fcc-c5c9c331914b";
+const CARACTERISTICA = "beb5483e-36e1-4688-b7f5-ea07361b26a8";
+const conexiones = {};   // id de tarjeta -> {device, car}
+
+if (!navigator.bluetooth) document.getElementById("sinbt").style.display = "block";
+
+function validar(cadena) {
+  cadena = cadena.replace(/\s+/g, "").toUpperCase();
+  if (!cadena) throw new Error("Programa vacío");
+  if (cadena.length % 5) throw new Error("La longitud debe ser múltiplo de 5");
+  if (cadena.length > 500) throw new Error(`Muy largo: ${cadena.length / 5} bloques (máximo 100)`);
+  if (!cadena.startsWith("ATINI") || !cadena.endsWith("ATFIN")) throw new Error("Debe empezar con ATINI y terminar con ATFIN");
+  return cadena;
+}
+
+async function escribir(id, texto) {
+  const c = conexiones[id];
+  if (!c || !c.device.gatt.connected) throw new Error("No conectado");
+  const datos = new TextEncoder().encode(texto);
+  if (c.car.writeValueWithResponse) await c.car.writeValueWithResponse(datos);
+  else await c.car.writeValue(datos);
+}
+
+function tarjeta(p) {
+  const el = document.createElement("div");
+  el.className = "tarjeta";
+  el.innerHTML = `
+    <h2>${p.titulo}</h2>
+    ${p.svg ? `<div class="dibujo">${p.svg}</div>` : ""}
+    <div class="acciones">
+      <button class="conectar">Conectar Atta</button>
+      <button class="primario enviar" disabled>▶ Enviar</button>
+      <button class="parar detener" disabled>■ Parar</button>
+    </div>
+    <div class="estado">Sin conectar</div>
+    ${p.editable
+      ? `<textarea placeholder="ATINI...ATFIN"></textarea>`
+      : `<details><summary>${p.bloques} bloques</summary><code>${p.cadena}</code></details>`}`;
+  const [bCon, bEnv, bPar] = el.querySelectorAll("button");
+  const estado = el.querySelector(".estado");
+  const msg = (t, cls = "") => { estado.textContent = t; estado.className = "estado " + cls; };
+  const setConectado = (si) => { bEnv.disabled = bPar.disabled = !si; };
+
+  bCon.onclick = async () => {
+    try {
+      msg("Buscando…");
+      const device = await navigator.bluetooth.requestDevice({
+        filters: [{ namePrefix: "Atta" }, { namePrefix: "DM" }, { services: [SERVICIO] }],
+        optionalServices: [SERVICIO],
+      });
+      device.addEventListener("gattserverdisconnected", () => { setConectado(false); msg(`${device.name} desconectado`, "error"); });
+      const servidor = await device.gatt.connect();
+      const car = await (await servidor.getPrimaryService(SERVICIO)).getCharacteristic(CARACTERISTICA);
+      conexiones[p.id] = { device, car };
+      setConectado(true);
+      msg(`Conectado a ${device.name}`, "ok");
+    } catch (e) { msg(e.message, "error"); }
+  };
+  el.enviar = async () => {
+    try {
+      const cadena = validar(p.editable ? el.querySelector("textarea").value : p.cadena);
+      await escribir(p.id, cadena);
+      msg(`Enviado (${cadena.length / 5} bloques) a ${conexiones[p.id].device.name}`, "ok");
+    } catch (e) { msg(e.message, "error"); }
+  };
+  el.parar = async () => {
+    try { await escribir(p.id, "PARAR"); msg("PARAR enviado", "ok"); } catch (e) { msg(e.message, "error"); }
+  };
+  bEnv.onclick = el.enviar;
+  bPar.onclick = el.parar;
+  el.dataset.id = p.id;
+  return el;
+}
+
+const cont = document.getElementById("tarjetas");
+const tarjetas = [...PROGRAMAS, { id: "libre", titulo: "Programa libre (pega una cadena)", editable: true }].map(tarjeta);
+tarjetas.forEach(t => cont.appendChild(t));
+
+const conectadas = () => tarjetas.filter(t => conexiones[t.dataset.id]?.device.gatt.connected);
+document.getElementById("todos").onclick = () => Promise.all(conectadas().map(t => t.enviar()));
+document.getElementById("parartodos").onclick = () => Promise.all(conectadas().map(t => t.parar()));
+</script>
+</body>
+</html>

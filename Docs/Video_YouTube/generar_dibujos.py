@@ -152,7 +152,8 @@ def svg(segs, titulo, ruta):
     ox, oy = (0 - x0) * esc, (y1 - 0) * esc
     with open(ruta, "w") as f:
         f.write(
-            f'<svg xmlns="http://www.w3.org/2000/svg" width="{w * esc:.0f}" height="{h * esc + 30:.0f}">'
+            f'<svg xmlns="http://www.w3.org/2000/svg" width="{w * esc:.0f}" height="{h * esc + 30:.0f}" '
+            f'viewBox="0 0 {w * esc:.0f} {h * esc + 30:.0f}">'
             f'<rect width="100%" height="100%" fill="white"/>'
             f'<text x="8" y="{h * esc + 22:.0f}" font-family="sans-serif" font-size="16">'
             f'{titulo} · {w - 2 * m:.0f} × {h - 2 * m:.0f} cm</text>'
@@ -242,6 +243,16 @@ def arbol(profundidad, tronco, angulo=25, razon=0.7):
 
 
 # ---------------------------------------------------------------- salida
+LEGIBLE = {"AV": "Avanzar {} cm", "RE": "Retroceder {} cm", "GI": "Girar a la izquierda {}°",
+           "GD": "Girar a la derecha {}°", "CI": "Ciclo abierto · {} veces"}
+FIJOS = {"HEINI": "Lápiz activado (baja)", "HEFIN": "Lápiz desactivado (sube)",
+         "CIFIN": "Ciclo cerrado", "ATINI": "Inicio", "ATFIN": "Fin"}
+
+
+def legible(c):
+    return FIJOS.get(c) or LEGIBLE[c[:2]].format(int(c[2:]))
+
+
 def empaquetar(cmds):
     return ["ATINI"] + cmds + ["ATFIN"]
 
@@ -288,6 +299,7 @@ def main():
     md = ["# Programas de dibujo para el video\n",
           "Generado por `generar_dibujos.py`. Cada bloque es una cadena lista para enviar "
           "(máximo 100 bloques de 5 caracteres por programa).\n"]
+    web = []
     for nombre, titulo, p in programas:
         full = empaquetar(p)
         assert len(full) <= MAX_BLOQUES, (nombre, len(full))
@@ -299,10 +311,18 @@ def main():
             OUT, ("1_attabots" if nombre.startswith("1_") else nombre) + ".svg"))
         md.append(f"## {titulo}\n\n{len(full)} bloques · {len(cadena)} caracteres\n\n"
                   f"```\n{cadena}\n```\n\nPaso a paso (para teclearlo en la app):\n\n"
-                  + "\n".join(f"{i}. {c}" for i, c in enumerate(p, 1)) + "\n")
+                  + "\n".join(f"{i}. `{c}` → {legible(c)}" for i, c in enumerate(p, 1)) + "\n")
+        web.append({"id": nombre, "titulo": titulo, "cadena": cadena, "bloques": len(full),
+                     "svg": open(os.path.join(OUT, ("1_attabots" if nombre.startswith("1_")
+                                                    else nombre) + ".svg")).read()})
         print(f"{nombre:16s} {len(full):3d} bloques")
     with open(os.path.join(OUT, "PROGRAMAS.md"), "w") as f:
         f.write("\n".join(md))
+    # página para mandar los programas por Bluetooth desde Chrome/Edge
+    import json
+    plantilla = open(os.path.join(OUT, "plantilla_envio.html"), encoding="utf-8").read()
+    with open(os.path.join(OUT, "enviar_programas.html"), "w", encoding="utf-8") as f:
+        f.write(plantilla.replace("/*PROGRAMAS*/[]", json.dumps(web, ensure_ascii=False)))
 
 
 if __name__ == "__main__":
