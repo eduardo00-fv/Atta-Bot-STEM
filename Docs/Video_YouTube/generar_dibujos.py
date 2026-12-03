@@ -95,9 +95,29 @@ class Tortuga:
         t.trazo(pts)
         return len(optimizar(t.cmds))
 
+    def trasladar(self, x, y):
+        """Con el lápiz arriba, ir en horizontal y vertical (sin diagonales).
+
+        Las diagonales piden giros como 147° que se redondean y dejan la letra
+        siguiente torcida; con ángulos rectos no hay redondeo.
+        """
+        if round(self.x) == x or round(self.y) == y:
+            self.ir(x, y)
+            return
+        mejor = None
+        for esquina in ((x, self.y), (self.x, y)):
+            t = Tortuga()
+            t.x, t.y, t.h, t.pen = self.x, self.y, self.h, self.pen
+            t.ir(*esquina)
+            t.ir(x, y)
+            if mejor is None or len(optimizar(t.cmds)) < mejor[0]:
+                mejor = (len(optimizar(t.cmds)), esquina)
+        self.ir(*mejor[1])
+        self.ir(x, y)
+
     def trazo(self, pts):
         self.lapiz(False)
-        self.ir(*pts[0])
+        self.trasladar(*pts[0])
         self.lapiz(True)
         for p in pts[1:]:
             self.ir(*p)
@@ -162,7 +182,7 @@ def svg(segs, titulo, ruta):
 
 
 # ---------------------------------------------------------------- 1. ATTABOTS
-ALTO, ANCHO, SEP = 20, 10, 5      # cm
+ALTO, ANCHO, SEP = 20, 10, 3      # cm
 
 # Letras de bloque (origen abajo a la izquierda). Se permite repasar una línea.
 LETRAS = {

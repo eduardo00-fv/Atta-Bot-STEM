@@ -4,10 +4,10 @@ Generado por `generar_dibujos.py`. Cada bloque es una cadena lista para enviar (
 
 ## Atta 1 · ATTABOTS
 
-95 bloques · 475 caracteres
+97 bloques · 485 caracteres
 
 ```
-ATINIHEINIGI090AV020GD090AV010GD090AV010GD090AV010RE010GI090AV010HEFINGI090AV010HEINIGI090AV020GD090AV005RE010HEFINAV015HEINIAV010RE005GD090AV020HEFINGI090AV010HEINIGI090AV020GD090AV010GD090AV010GD090AV010RE010GI090AV010HEFINGI090AV005HEINIAV010GI090AV010GI090AV010RE008GD090AV010GI090AV008GI090AV020HEFINGI090AV015HEINIAV010GI090AV020GI090AV010GI090AV020HEFINGI143AV025HEINIGD053AV010RE005GD090AV020HEFINGI090AV010HEINIAV010GI090AV010GI090AV010GD090AV010GD090AV010HEFINATFIN
+ATINIHEINIGI090AV020GD090AV010GD090AV010GD090AV010RE010GI090AV010HEFINRE020GI090AV003HEINIAV010RE005GD090AV020HEFINRE020GI090AV008HEINIAV010RE005GD090AV020HEFINGI090AV008HEINIGI090AV020GD090AV010GD090AV010GD090AV010RE010GI090AV010HEFINGI090AV003HEINIAV010GI090AV010GI090AV010RE008GD090AV010GI090AV008GI090AV020HEFINGI090AV013HEINIAV010GI090AV020GI090AV010GI090AV020HEFINRE020GI090AV013HEINIAV010RE005GD090AV020HEFINGI090AV008HEINIAV010GI090AV010GI090AV010GD090AV010GD090AV010HEFINATFIN
 ```
 
 Paso a paso (para teclearlo en la app):
@@ -25,86 +25,88 @@ Paso a paso (para teclearlo en la app):
 11. `GI090` → Girar a la izquierda 90°
 12. `AV010` → Avanzar 10 cm
 13. `HEFIN` → Lápiz desactivado (sube)
-14. `GI090` → Girar a la izquierda 90°
-15. `AV010` → Avanzar 10 cm
-16. `HEINI` → Lápiz activado (baja)
-17. `GI090` → Girar a la izquierda 90°
-18. `AV020` → Avanzar 20 cm
-19. `GD090` → Girar a la derecha 90°
-20. `AV005` → Avanzar 5 cm
-21. `RE010` → Retroceder 10 cm
+14. `RE020` → Retroceder 20 cm
+15. `GI090` → Girar a la izquierda 90°
+16. `AV003` → Avanzar 3 cm
+17. `HEINI` → Lápiz activado (baja)
+18. `AV010` → Avanzar 10 cm
+19. `RE005` → Retroceder 5 cm
+20. `GD090` → Girar a la derecha 90°
+21. `AV020` → Avanzar 20 cm
 22. `HEFIN` → Lápiz desactivado (sube)
-23. `AV015` → Avanzar 15 cm
-24. `HEINI` → Lápiz activado (baja)
-25. `AV010` → Avanzar 10 cm
-26. `RE005` → Retroceder 5 cm
-27. `GD090` → Girar a la derecha 90°
-28. `AV020` → Avanzar 20 cm
-29. `HEFIN` → Lápiz desactivado (sube)
-30. `GI090` → Girar a la izquierda 90°
-31. `AV010` → Avanzar 10 cm
-32. `HEINI` → Lápiz activado (baja)
-33. `GI090` → Girar a la izquierda 90°
-34. `AV020` → Avanzar 20 cm
-35. `GD090` → Girar a la derecha 90°
-36. `AV010` → Avanzar 10 cm
+23. `RE020` → Retroceder 20 cm
+24. `GI090` → Girar a la izquierda 90°
+25. `AV008` → Avanzar 8 cm
+26. `HEINI` → Lápiz activado (baja)
+27. `AV010` → Avanzar 10 cm
+28. `RE005` → Retroceder 5 cm
+29. `GD090` → Girar a la derecha 90°
+30. `AV020` → Avanzar 20 cm
+31. `HEFIN` → Lápiz desactivado (sube)
+32. `GI090` → Girar a la izquierda 90°
+33. `AV008` → Avanzar 8 cm
+34. `HEINI` → Lápiz activado (baja)
+35. `GI090` → Girar a la izquierda 90°
+36. `AV020` → Avanzar 20 cm
 37. `GD090` → Girar a la derecha 90°
 38. `AV010` → Avanzar 10 cm
 39. `GD090` → Girar a la derecha 90°
 40. `AV010` → Avanzar 10 cm
-41. `RE010` → Retroceder 10 cm
-42. `GI090` → Girar a la izquierda 90°
-43. `AV010` → Avanzar 10 cm
-44. `HEFIN` → Lápiz desactivado (sube)
-45. `GI090` → Girar a la izquierda 90°
-46. `AV005` → Avanzar 5 cm
-47. `HEINI` → Lápiz activado (baja)
-48. `AV010` → Avanzar 10 cm
-49. `GI090` → Girar a la izquierda 90°
+41. `GD090` → Girar a la derecha 90°
+42. `AV010` → Avanzar 10 cm
+43. `RE010` → Retroceder 10 cm
+44. `GI090` → Girar a la izquierda 90°
+45. `AV010` → Avanzar 10 cm
+46. `HEFIN` → Lápiz desactivado (sube)
+47. `GI090` → Girar a la izquierda 90°
+48. `AV003` → Avanzar 3 cm
+49. `HEINI` → Lápiz activado (baja)
 50. `AV010` → Avanzar 10 cm
 51. `GI090` → Girar a la izquierda 90°
 52. `AV010` → Avanzar 10 cm
-53. `RE008` → Retroceder 8 cm
-54. `GD090` → Girar a la derecha 90°
-55. `AV010` → Avanzar 10 cm
-56. `GI090` → Girar a la izquierda 90°
-57. `AV008` → Avanzar 8 cm
+53. `GI090` → Girar a la izquierda 90°
+54. `AV010` → Avanzar 10 cm
+55. `RE008` → Retroceder 8 cm
+56. `GD090` → Girar a la derecha 90°
+57. `AV010` → Avanzar 10 cm
 58. `GI090` → Girar a la izquierda 90°
-59. `AV020` → Avanzar 20 cm
-60. `HEFIN` → Lápiz desactivado (sube)
-61. `GI090` → Girar a la izquierda 90°
-62. `AV015` → Avanzar 15 cm
-63. `HEINI` → Lápiz activado (baja)
-64. `AV010` → Avanzar 10 cm
-65. `GI090` → Girar a la izquierda 90°
-66. `AV020` → Avanzar 20 cm
+59. `AV008` → Avanzar 8 cm
+60. `GI090` → Girar a la izquierda 90°
+61. `AV020` → Avanzar 20 cm
+62. `HEFIN` → Lápiz desactivado (sube)
+63. `GI090` → Girar a la izquierda 90°
+64. `AV013` → Avanzar 13 cm
+65. `HEINI` → Lápiz activado (baja)
+66. `AV010` → Avanzar 10 cm
 67. `GI090` → Girar a la izquierda 90°
-68. `AV010` → Avanzar 10 cm
+68. `AV020` → Avanzar 20 cm
 69. `GI090` → Girar a la izquierda 90°
-70. `AV020` → Avanzar 20 cm
-71. `HEFIN` → Lápiz desactivado (sube)
-72. `GI143` → Girar a la izquierda 143°
-73. `AV025` → Avanzar 25 cm
-74. `HEINI` → Lápiz activado (baja)
-75. `GD053` → Girar a la derecha 53°
-76. `AV010` → Avanzar 10 cm
-77. `RE005` → Retroceder 5 cm
-78. `GD090` → Girar a la derecha 90°
-79. `AV020` → Avanzar 20 cm
-80. `HEFIN` → Lápiz desactivado (sube)
-81. `GI090` → Girar a la izquierda 90°
-82. `AV010` → Avanzar 10 cm
-83. `HEINI` → Lápiz activado (baja)
-84. `AV010` → Avanzar 10 cm
-85. `GI090` → Girar a la izquierda 90°
+70. `AV010` → Avanzar 10 cm
+71. `GI090` → Girar a la izquierda 90°
+72. `AV020` → Avanzar 20 cm
+73. `HEFIN` → Lápiz desactivado (sube)
+74. `RE020` → Retroceder 20 cm
+75. `GI090` → Girar a la izquierda 90°
+76. `AV013` → Avanzar 13 cm
+77. `HEINI` → Lápiz activado (baja)
+78. `AV010` → Avanzar 10 cm
+79. `RE005` → Retroceder 5 cm
+80. `GD090` → Girar a la derecha 90°
+81. `AV020` → Avanzar 20 cm
+82. `HEFIN` → Lápiz desactivado (sube)
+83. `GI090` → Girar a la izquierda 90°
+84. `AV008` → Avanzar 8 cm
+85. `HEINI` → Lápiz activado (baja)
 86. `AV010` → Avanzar 10 cm
 87. `GI090` → Girar a la izquierda 90°
 88. `AV010` → Avanzar 10 cm
-89. `GD090` → Girar a la derecha 90°
+89. `GI090` → Girar a la izquierda 90°
 90. `AV010` → Avanzar 10 cm
 91. `GD090` → Girar a la derecha 90°
 92. `AV010` → Avanzar 10 cm
-93. `HEFIN` → Lápiz desactivado (sube)
+93. `GD090` → Girar a la derecha 90°
+94. `AV010` → Avanzar 10 cm
+95. `HEFIN` → Lápiz desactivado (sube)
 
 ## Atta 2 · Copo de nieve de Koch (nivel 2, lado 54 cm)
 
